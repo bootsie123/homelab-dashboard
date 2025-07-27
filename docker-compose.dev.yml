@@ -1,0 +1,10 @@
+services:
+  app:
+    container_name: dashboard
+    build:
+      context: .
+      target: dev
+    ports:
+      - 3000:3000
+    volumes:
+      - .:/app
