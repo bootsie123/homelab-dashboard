@@ -3,11 +3,21 @@
 declare global {
 	namespace App {
 		// interface Error {}
-		// interface Locals {}
+
+		interface Locals {
+			apps: ProxyApp[];
+		}
+
 		// interface PageData {}
 		// interface PageState {}
 		// interface Platform {}
 	}
+}
+
+export interface ProxyApp {
+	url: string;
+	name: string;
+	icon: string;
 }
 
 export {};

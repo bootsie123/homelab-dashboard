@@ -38,6 +38,8 @@
 		"vite-plugin-devtools-json": "^0.2.0"
 	},
 	"dependencies": {
-		"express": "^5.1.0"
+		"express": "^5.1.0",
+		"find-free-ports": "^3.1.1",
+		"liquidjs": "^10.21.1"
 	}
 }

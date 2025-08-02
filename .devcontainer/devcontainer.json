@@ -26,5 +26,13 @@
   "features": {
     "ghcr.io/devcontainers-community/npm-features/prettier:1": {},
     "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "portsAttributes": {
+    "3001": {
+      "label": ""
+    },
+    "8000": {
+      "label": "29576"
+    }
   }
 }

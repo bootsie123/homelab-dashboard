@@ -1,4 +1,7 @@
 node_modules
+src/lib/server/nginx/conf.d
+
+*.pid
 
 # Output
 .output

@@ -1,12 +1,14 @@
 <script lang="ts">
+	import { page } from "$app/state";
+
 	const { name, icon, url } = $props();
 
-	const redirect = () => {};
+	const proxiedUrl = `${page.url.protocol}//${page.url.hostname}${url}`;
 </script>
 
 <div class="container is-flex is-flex-direction-column is-align-items-center">
 	<!-- svelte-ignore a11y_consider_explicit_label -->
-	<a class="image is-128x128" href="/proxy/{url}" style:background-image="url({icon})"> </a>
+	<a class="image is-128x128" href={proxiedUrl} style:background-image="url({icon})"> </a>
 	<h2 class="subtitle has-text-centered has-text-black">{name}</h2>
 </div>
 

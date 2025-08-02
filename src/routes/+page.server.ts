@@ -1,9 +1,8 @@
 import { error } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
-import apps from "$lib/server/apps.json";
 
-export const load: PageServerLoad = ({ params }) => {
+export const load: PageServerLoad = async ({ params, locals }) => {
 	return {
-		apps
+		apps: locals.apps
 	};
 };
