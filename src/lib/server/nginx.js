@@ -39,13 +39,14 @@ export async function generateConfigs() {
 
 	for (const [i, app] of appsJson.entries()) {
 		const id = app.name.toLowerCase().replaceAll(" ", "-");
+		const url = new URL(app.url);
 		const port = ports[i];
 
 		promises.push(
 			engine
 				.renderFile("proxy", {
 					id,
-					url: app.url,
+					url: url.origin,
 					port
 				})
 				.then((data) => {
@@ -53,11 +54,9 @@ export async function generateConfigs() {
 
 					console.log(`${app.name}: listening on port ${port}`);
 
-					const url = new URL(app.url);
-
 					apps.push({
 						...app,
-						url: `:${url.port}/${url.pathname}`
+						url: `:${port}${url.pathname}`
 					});
 				})
 		);

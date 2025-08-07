@@ -1,3 +1,7 @@
+map $scheme $hsts_header {
+    https   "max-age=63072000; preload";
+}
+
 server {
   listen {{ port }};
 
@@ -11,6 +15,10 @@ server {
   error_log /var/log/nginx/proxy-host-{{ id }}_error.log warn;
 
   location / {
+    proxy_set_header  Accept-Encoding "";
+    sub_filter        '<head>' '<head><script src="$scheme://$http_host/inject.js"></script>';
+    sub_filter_once   on;
+
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection $http_connection;
     proxy_http_version 1.1;

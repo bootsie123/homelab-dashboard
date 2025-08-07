@@ -26,8 +26,9 @@
 	.image {
 		background-repeat: no-repeat;
 		background-size: cover;
-		border-radius: 1rem;
 		background-color: #fff;
+		background-position: center;
+		border-radius: 1rem;
 	}
 
 	.image:hover {
